@@ -15,8 +15,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Xcode
-        run: xcodebuild -version
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate --spec project.yml
 
       - name: Build ROBY SYSTEM
         run: |
@@ -30,7 +33,7 @@ jobs:
 
       - name: Package IPA
         run: |
-          mkdir -p Payload
+          mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/*.app Payload/
           zip -r ROBY-SYSTEM.ipa Payload
 
