@@ -1,4 +1,3 @@
-
 name: ROBY-SYSTEM
 
 options:
@@ -11,12 +10,12 @@ targets:
     type: application
     platform: iOS
     sources:
-      - path: ROBYSystemApp.swift
+      - path: .
+        includes:
+          - ROBYSystemApp.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.robztech.robysystem
-        PRODUCT_NAME: ROBY SYSTEM
         INFOPLIST_FILE: Info.plist
-        SWIFT_VERSION: 5.0
-        TARGETED_DEVICE_FAMILY: "1,2"
-        CODE_SIGNING_ALLOWED: NO
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
